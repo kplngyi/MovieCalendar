@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  movie-calendar:
+    build: .
+    container_name: movie-calendar
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - ./static:/app/static
+    environment:
+      - TZ=Asia/Shanghai
+    restart: unless-stopped

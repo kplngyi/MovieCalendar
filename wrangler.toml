@@ -1,0 +1,27 @@
+name = "movie-calendar"
+main = "workers/index.js"
+compatibility_date = "2024-01-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Workers 配置
+workers_dev = true
+
+# KV 命名空间绑定
+[[kv_namespaces]]
+binding = "MOVIES_KV"
+id = ""  # 需要在部署时填入实际的 KV namespace ID
+
+# 生产环境配置
+[env.production]
+name = "movie-calendar-prod"
+
+# 生产环境的 KV 命名空间
+[[env.production.kv_namespaces]]
+binding = "MOVIES_KV"
+id = ""  # 需要在部署时填入生产环境的 KV namespace ID
+
+# 自定义域名（可选）
+# 在 Cloudflare Dashboard 中配置后取消注释
+# [env.production.routes]
+# pattern = "movies.your-domain.com/*"
+# zone_name = "your-domain.com"

@@ -1,0 +1,25 @@
+{
+  "name": "movie-calendar-cloudflare",
+  "version": "1.0.0",
+  "description": "电影播放日程订阅系统 - Cloudflare Workers 版本",
+  "scripts": {
+    "deploy:workers": "./deploy-workers.sh",
+    "deploy:pages": "./deploy-pages.sh",
+    "deploy": "npm run deploy:workers && npm run deploy:pages",
+    "update:movies": "node update-movies.js",
+    "dev": "wrangler dev",
+    "tail": "wrangler tail"
+  },
+  "keywords": [
+    "cloudflare",
+    "workers",
+    "pages",
+    "calendar",
+    "ics"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "wrangler": "^3.0.0"
+  }
+}
